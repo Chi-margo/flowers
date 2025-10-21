@@ -1,0 +1,188 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Poppins", sans-serif;
+      color: #333;
+      background: linear-gradient(to bottom, #fff6f9, #f9f9ff);
+      overflow-x: hidden;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+header img {
+  width: 50px;
+  height: auto;
+}
+    header h1 {
+      font-size: 1.6rem;
+      color: #e84393;
+      font-weight: 700;
+    }
+
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: #444;
+      transition: 0.3s;
+    }
+    nav a:hover {
+      color: #e84393;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #e84393, #ff9ff3);
+      color: #fff;
+      border: none;
+      border-radius: 30px;
+      padding: 10px 25px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      transform: scale(1.05);
+    }
+
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 50px;
+      padding: 80px 60px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-text {
+      flex: 1;
+      min-width: 300px;
+      max-width: 500px;
+      animation: fadeIn 1.5s ease forwards;
+    }
+    .hero-text h2 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      color: #e84393;
+    }
+    .hero-text p {
+      margin-bottom: 30px;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    .hero-img {
+      flex: 1;
+      max-width: 250px;
+      border-radius: 25px;
+      animation: fadeInUp 2s ease forwards;
+    }
+    .hero-img img {
+      width: 100%;
+      display: block;
+    }
+
+    /* === КАТАЛОГ === */
+    .catalog {
+      text-align: center;
+      padding: 80px 40px;
+      background: #fff;
+    }
+    .catalog h3 {
+      font-size: 2rem;
+      margin-bottom: 40px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+    .card {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      overflow: hidden;
+      transition: all 0.4s ease;
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+    .card h4 {
+      margin: 15px 0 5px;
+      font-size: 1.2rem;
+    }
+    .card p {
+      color: #777;
+      margin-bottom: 10px;
+    }
+    .card span {
+      color: #e84393;
+      font-weight: bold;
+      display: inline-block;
+      margin-bottom: 15px;
+    }
+    .card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 12px 25px rgba(232, 67, 147, 0.25);
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: #fff0f6;
+      color: #555;
+      font-size: 0.9rem;
+    }
+
+    .petal {
+      position: fixed;
+      top: -10%;
+      width: 20px;
+      height: 20px;
+      background: radial-gradient(circle at 30% 30%, #ffcce5, #ff80b5);
+      border-radius: 50% 50% 70% 30%;
+      opacity: 0.8;
+      pointer-events: none;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+      header { flex-wrap: wrap; text-align: center; gap: 10px; }
+      .hero { padding: 60px 20px; }
+      .catalog { padding: 60px 20px; }
+    }

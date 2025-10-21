@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Цветочный бутик «Лепесток»</title>
+  <link rel="stylesheet" href="styles.css">
+ 
+</head>
+<body>
+  <header>
+    <h1>🌸 Лепесток</h1>
+    <nav>
+      <a href="#">Каталог</a>
+      <a href="#">О нас</a>
+      <a href="#">Контакты</a>
+    </nav>
+    <button class="btn">Заказать</button>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h2>Подарите настроение — цветами</h2>
+      <p>Авторские букеты, быстрая доставка и любовь в каждом лепестке. Мы создаём композиции, которые говорят без слов.</p>
+      <button class="btn">Посмотреть каталог</button>
+    </div>
+    <div class="hero-img">
+      <img src="icon.png">
+    </div>
+  </section>
+
+  <section class="catalog">
+    <h3>Популярные букеты</h3>
+    <div class="grid">
+      <div class="card"><img src="161.jpeg"><h4>Букет «Рассвет»</h4><span>₸5800</span></div>
+      <div class="card"><img src="8.jpg"><h4>Композиция «Луга»</h4><span>₸4200</span></div>
+      <div class="card"><img src="10.jpg"><h4>Мини-букет</h4><span>₸2100</span></div>
+      <div class="card"><img src="22.jpg"><h4>Цветы и сюрприз</h4><span>₸6500</span></div>
+      <div class="card"><img src="15.jpg"><h4>Лунный аромат</h4><span>₸6200</span></div>
+      <div class="card"><img src="17.jpg"><h4>Солнечный вальс</h4><span>₸4900</span></div>
+      <div class="card"><img src="141.jpg"><h4>Розовый шторм</h4><span>₸5500</span></div>
+      <div class="card"><img src="155.jpeg"><h4>Алые грёзы</h4><span>₸7000</span></div>
+      <div class="card"><img src="12.jpg"><h4>Карамельное солнце</h4><span>₸6500</span></div>
+      <div class="card"><img src="166.jpeg"><h4>Огни города</h4><span>₸4600</span></div>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Цветочный бутик «Лепесток». Все права защищены.
+  </footer>
+
+  <script>
+
+    const cards = document.querySelectorAll('.card');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) e.target.classList.add('visible');
+      });
+    }, { threshold: 0.2 });
+    cards.forEach(card => observer.observe(card));
+  </script>
+</body>
+</html>
